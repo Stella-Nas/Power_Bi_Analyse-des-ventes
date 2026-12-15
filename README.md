@@ -43,6 +43,11 @@ Ce projet consiste à analyser les performances commerciales à l'aide de Micros
 
 Développer des compétences en préparation des données, modélisation, création d'indicateurs de performance et visualisation interactive.
 
-## Auteur
+## Compétences démontrées
 
-Projet réalisé dans le cadre de mon portfolio en analyse de données et Business Intelligence.
+- Préparation et transformation des données.
+- Analyse des ventes et des performances commerciales.
+- Création et suivi des indicateurs clés de performance (KPI).
+- Comparaison des ventes réelles avec les objectifs.
+- Analyse de l'évolution des ventes d'une année à l'autre.
+- Conception d'un tableau de bord interactif.
