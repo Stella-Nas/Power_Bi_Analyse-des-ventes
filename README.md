@@ -1,5 +1,7 @@
 # 📊 Analyse des ventes – Power BI
 
+## Projet dans le cadre de ma formation AEC - Projet academique
+
 ## Présentation du projet
 
 Ce projet consiste à analyser les performances commerciales à l'aide de Microsoft Power BI. Il permet de suivre les ventes, de comparer les résultats aux objectifs et d'évaluer la performance des commerciaux.
