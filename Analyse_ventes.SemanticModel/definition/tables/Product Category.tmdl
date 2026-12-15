@@ -1,0 +1,35 @@
+table 'Product Category'
+	lineageTag: 0af74e90-f830-4543-b696-5a757970ead8
+
+	column ProductCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a724d0-7590-4dd5-a025-22ce858c863d
+		summarizeBy: none
+		sourceColumn: ProductCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 94b7eaf6-c8ae-4901-b093-87c6fbd1424c
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Category' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Product Category.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ProductCategoryID", Int64.Type}, {"Category", type text}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

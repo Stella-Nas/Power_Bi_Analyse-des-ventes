@@ -1,0 +1,105 @@
+table 'Sales Order'
+	lineageTag: 5fa89ffa-f62b-47f9-a5af-991efbee87f6
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: a53eb218-909f-4d18-9ccf-6cf56a73aa6c
+		summarizeBy: none
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: int64
+		formatString: 0
+		lineageTag: 771cba09-9c34-4760-8115-5d21d0242ed1
+		summarizeBy: sum
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnlineOrderFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e408432-891c-46cd-a417-89fdc78687f9
+		summarizeBy: none
+		sourceColumn: OnlineOrderFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d8b2753-5fcb-492a-9534-3d7920b2fd50
+		summarizeBy: count
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesPersonID
+		dataType: int64
+		formatString: 0
+		lineageTag: 37573a0e-322c-46dd-b32e-1e5c98c9f8fd
+		summarizeBy: none
+		sourceColumn: SalesPersonID
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 821c7aae-529f-4fd2-b2be-9a574faf606b
+		summarizeBy: none
+		sourceColumn: TerritoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillToAddressID
+		dataType: int64
+		formatString: 0
+		lineageTag: 20538caa-fe9c-4a89-8acd-532a10df3d83
+		summarizeBy: count
+		sourceColumn: BillToAddressID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipToAddressID
+		dataType: int64
+		formatString: 0
+		lineageTag: 18897e38-be8c-460a-81bf-ef29767a6acc
+		summarizeBy: count
+		sourceColumn: ShipToAddressID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a5151cde-f7a4-4a20-8fa7-296124cc17a8
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition 'Sales Order' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Sales Order.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"SalesOrderID", Int64.Type}, {"Status", Int64.Type}, {"OnlineOrderFlag", type logical}, {"CustomerID", Int64.Type}, {"SalesPersonID", type any}, {"TerritoryID", Int64.Type}, {"BillToAddressID", Int64.Type}, {"ShipToAddressID", Int64.Type}, {"OrderDate", type date}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

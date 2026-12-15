@@ -1,0 +1,73 @@
+table 'Sales Goal to Actual'
+	lineageTag: 812f1eb6-1bcb-4b3b-858f-a39ca1ac7143
+
+	column BusinessEntityID
+		dataType: int64
+		formatString: 0
+		lineageTag: f9225b05-aa4d-41ba-ab27-7d3e55d5c817
+		summarizeBy: none
+		sourceColumn: BusinessEntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1374e5fd-f86c-4d4b-883a-b95c2ae41a8f
+		summarizeBy: sum
+		sourceColumn: relative_fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: edd68deb-9bf6-4de4-9dc9-caabf3317a6f
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Actual'
+		dataType: double
+		lineageTag: cf3a682d-837e-40e1-afeb-7c74699a8a80
+		summarizeBy: sum
+		sourceColumn: Sales Actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Goal'
+		dataType: int64
+		formatString: 0
+		lineageTag: beed11eb-c6b9-418e-a321-87080dced095
+		summarizeBy: sum
+		sourceColumn: Sales Goal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Goal (adjusted)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ee8d388-e936-4306-93de-7552310643c9
+		summarizeBy: sum
+		sourceColumn: Sales Goal (adjusted)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Goal to Actual' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Sales Goal to Actual.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"BusinessEntityID", Int64.Type}, {"relative_fiscal_year", Int64.Type}, {"Fiscal Year", Int64.Type}, {"Sales Actual", type number}, {"Sales Goal", Int64.Type}, {"Sales Goal (adjusted)", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

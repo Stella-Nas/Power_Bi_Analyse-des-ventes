@@ -1,0 +1,371 @@
+table _Measures
+	lineageTag: a842279a-8ee4-45ad-9cd7-3c753e98c93a
+
+	measure 'YoY Sales %' =
+			
+			var latestfysales = [Latest Fiscal Year Sales]
+			var lastfy = [Latest Fiscal Year] - 1
+			var priorfysales = CALCULATE([Sales Amount], ALL('Date'), KEEPFILTERS('Date'[Fiscal Year] = lastfy)) //ALL here will make this dynamic if other fys are selected in charts
+			
+			return DIVIDE(latestfysales - priorfysales, priorfysales)
+		formatString: 0%;-0%;0%
+		displayFolder: Sales Measures
+		lineageTag: 415ee0e9-b5eb-433b-9ada-7b5e70015fe6
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Latest Fiscal Year Sales' =
+			
+			var latestfy = [Latest Fiscal Year]
+			return CALCULATE([Sales Amount], ALL('Date'), KEEPFILTERS('Date'[Fiscal Year] = latestfy))
+		lineageTag: 000674e4-7582-44f5-8355-4e61438db48c
+
+	measure 'Latest Fiscal Year' =
+			
+			var maxdate = MAX('Sales Order'[OrderDate])
+			return CALCULATE(MAX('Date'[Fiscal Year]), KEEPFILTERS('Date'[date_actual] = maxdate))
+		formatString: 0
+		lineageTag: 3dab63e8-d13e-4ee2-ac84-d835e2b154c3
+
+	measure 'Sales Amount' = SUM('Sales Order Detail'[LineTotal])
+		formatString: #,0.###############\ \$;(#,0.###############\ \$);#,0.###############\ \$
+		lineageTag: a0be8d63-6364-4d0d-8339-92e2a5abccc0
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CA"}
+
+	measure 'YoY Icon (positive)' = ```
+			
+			
+			var icon = IF([YoY Sales %] >= 0, UNICHAR(127775), BLANK())
+			
+			return SWITCH(TRUE(),
+			    HASONEVALUE('Sales Territory'[Sales Territory]), icon,
+			    HASONEVALUE('Sales People'[Salesperson Full Name]), icon, 
+			    HASONEVALUE('Product Subcategory'[Subcategory]), icon,
+			    HASONEVALUE('Product'[Product Name]),
+			    BLANK()
+			)
+			```
+		displayFolder: Sales Measures
+		lineageTag: 3744b9fe-6dfc-48c5-b6f3-65f135c304b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Sales Variance' =
+			
+			var latestfysales = [Latest Fiscal Year Sales]
+			var lastfy = [Latest Fiscal Year] - 1
+			var priorfysales = CALCULATE([Sales Amount], ALL('Date'), KEEPFILTERS('Date'[Fiscal Year] = lastfy)) //ALL here will make this dynamic if other fys are selected in charts
+			
+			return latestfysales - priorfysales
+		formatString: 0;-0;1
+		displayFolder: Sales Measures
+		lineageTag: a1f88e92-0078-4477-80d7-f699f6b9711a
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'LFY-1 Sales' =
+			
+			var latestfy = [LFY - 1]
+			return CALCULATE([Sales Amount], ALL('Date'), KEEPFILTERS('Date'[Fiscal Year] = latestfy))
+		lineageTag: d3649d24-7a49-4663-92b1-276941c913d6
+
+	measure 'LFY - 1' = [Latest Fiscal Year] - 1
+		formatString: 0
+		lineageTag: 9acf665a-1811-4729-a55d-e2c2f4da1ded
+
+	measure 'Sales, Last FY' = CALCULATE([Sales Amount], 'Date'[relative_fiscal_year] = -1)
+		formatString: #,0.###############\ \$;(#,0.###############\ \$);#,0.###############\ \$
+		lineageTag: f81ada73-eb96-4bfa-9e15-a7b862bb120e
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CA"}
+
+	measure 'Goal, Latest Fiscal Year' =
+			
+			var latestFY = [Latest Fiscal Year]
+			return CALCULATE(SUM('Sales Goal to Actual'[Sales Goal (adjusted)]), 'Sales Goal to Actual'[Fiscal Year] = latestFY)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: G2A
+		lineageTag: 80919d72-4440-4637-8aef-7f2d72fdae70
+
+	measure 'SVG Bullet v2' = ```
+			
+			//initial DAX came from Kerry's site here, this version has been modified: https://kerrykolosko.com/portfolio/progress-bars/
+			//my dataset has no "plan", but if yours does you can use it below
+			//VAR MAXPlan = [Profit Plan]
+			VAR MAXActual = divide([Actual Sales, Latest Fiscal Year],[Goal, Latest Fiscal Year])
+			VAR MAXTarget = 1 
+			VAR AXISRANGE = [Max_SalesP_of_%_to_Sales_Goal]
+			
+			//VAR TRACKWIDTH = MAXPlan/AXISRANGE*100
+			VAR PERCENTAGEFILL = MAXActual/AXISRANGE*118  //Note: the number that is being multiplied here is essentially what you want the max width of these to be; I have it a couple pixels smaller than the width of the track so that there is a tiny bit of breathing room
+			VAR PERCENTAGETARGET = MAXTarget/AXISRANGE*118
+			VAR svg = "data:image/svg+xml;utf8," & "
+			    <svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' overflow='visible'>
+			        <rect id='track' x='0' y='3' width='120' height='18' fill='#efefef'/> 
+			        <rect id='fill' x='0' y='7' width="& "'"& PERCENTAGEFILL &"'"&" height='10' fill='#b5b5b5'></rect>
+			        <rect id='marker' x="&"'"&PERCENTAGETARGET&"'"&" y='2' width='2' height='20' fill='#0015FF'></rect>
+			    </svg>"
+			
+			RETURN
+			//Note: In Kerry's example, the track line below referenced "&TRACKWIDTH&", which I have commented out (this data has no "plan", so I just set the width to a static value)
+			//she also had a HASONEVALUE() in the return clause to prevent a "totals" bar from being displayed; I took that out so that we have an overall progress bar
+			//previously, you needed to set a width and height for the SVG in the SVG tag, but since we're now setting it with visual settings we can remove it (it was width='120' height='24' previously)
+			IF(ISFILTERED('Sales People'[Salesperson Full Name]) = FALSE(), BLANK(), svg)
+			```
+		lineageTag: 9bfbc56c-53e7-47e2-a9b6-6f9a267804a6
+
+	measure 'Actual Sales, Latest Fiscal Year' =
+			
+			var latestfiscalyear = [Latest Fiscal Year]
+			return CALCULATE(SUM('Sales Goal to Actual'[Sales Actual]), 'Sales Goal to Actual'[Fiscal Year] = latestfiscalyear)
+		lineageTag: cc8fb7d5-6fe3-40a9-92d2-0a86b4d79a1f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Max_SalesP_of_%_to_Sales_Goal = calculate(MAXX( ADDCOLUMNS ( SUMMARIZE ( 'Sales People', 'Sales People'[Salesperson Full Name]), "Pourcent",  [% to Sales Goal]),[Pourcent]),ALLSELECTED('Sales People'))
+		lineageTag: 6095b0a3-804f-47d1-90e6-202035b92de0
+
+	measure '% to Sales Goal' = DIVIDE([Actual Sales, Latest Fiscal Year], [Goal, Latest Fiscal Year])
+		lineageTag: 738c888f-926f-4697-acb1-252328a9c29f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var % to goal LFY' = -1 +  [% to Sales Goal]
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 013a64b8-b394-4ef2-98fe-4ccd6e713802
+
+	measure 'Sales vs Goal Icon (positive)' = ```
+			
+			var icon = IF([% to Sales Goal] > 1, UNICHAR(11088), BLANK())
+			
+			return SWITCH(TRUE(),
+			    HASONEVALUE('Sales Territory'[Sales Territory]), icon,
+			    HASONEVALUE('Sales People'[Salesperson Full Name]), icon, 
+			    HASONEVALUE('Product Subcategory'[Subcategory]), icon,
+			    HASONEVALUE('Product'[Product Name]),
+			    BLANK()
+			)
+			```
+		lineageTag: aa1184b1-e043-42a7-b205-1b3c712c0e75
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Var Sales vs Goal' = [Sales, Last FY] - [Goal, Latest Fiscal Year]
+		lineageTag: 088b2a25-b5e4-4bd4-a300-024de8865104
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SVG Bullet v3' =
+			
+			VAR RatioPrevious =
+			    DIVIDE(
+			        [LFY-1 Sales],
+			        [Goal, Latest Fiscal Year]
+			    )
+			VAR RatioActual =
+			    DIVIDE(
+			        [Actual Sales, Latest Fiscal Year],
+			        [Goal, Latest Fiscal Year]
+			    )
+			VAR RatioTarget =
+			    1
+			VAR RatioScale =
+			    [Max_SalesP_of_%_to_Sales_Goal]
+			VAR PositionPrevious =
+			    DIVIDE(RatioPrevious, RatioScale) * 118
+			VAR WidthActual =
+			    DIVIDE(RatioActual, RatioScale) * 118
+			VAR PositionTarget =
+			    DIVIDE(RatioTarget, RatioScale) * 118
+			VAR SVGText =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'>" &
+			    "<rect x='0' y='3' width='120' height='18' fill='%23efefef'/>" &
+			    "<rect x='0' y='7' width='" &
+			    SUBSTITUTE(FORMAT(WidthActual, "0.00"), ",", ".") &
+			    "' height='10' fill='%23666666'/>" &
+			    "<rect x='" &
+			    SUBSTITUTE(FORMAT(PositionTarget, "0.00"), ",", ".") &
+			    "' y='2' width='2' height='20' fill='%238585E7'/>" &
+			    "<rect x='" &
+			    SUBSTITUTE(FORMAT(PositionPrevious, "0.00"), ",", ".") &
+			    "' y='2' width='2' height='20' fill='%23b5b5b5'/>" &
+			    "</svg>"
+			RETURN
+			    SVGText
+		displayFolder: SVG
+		lineageTag: d568b74b-ce8c-4439-a245-142c31e2d564
+		dataCategory: ImageUrl
+
+	measure 'SVG Bullet v4' =
+			
+			VAR MAXPreviousY =
+			    [LFY-1 Sales]
+			
+			VAR MAXActual =
+			    [Actual Sales, Latest Fiscal Year]
+			
+			VAR MAXTarget =
+			    [Goal, Latest Fiscal Year]
+			
+			-- Table virtuelle contenant les 3 valeurs
+			VAR TT =
+			    UNION(
+			        ROW("max", MAXPreviousY),
+			        ROW("max", MAXActual),
+			        ROW("max", MAXTarget)
+			    )
+			
+			-- Maximum entre année précédente, ventes actuelles et objectif
+			VAR RatioScale =
+			    MAXX(TT, [max])
+			
+			-- Positions / largeur dans le SVG de 118 px
+			VAR PERCENTAGEFILL =
+			    DIVIDE(MAXActual, RatioScale, 0) * 118
+			
+			VAR PERCENTAGETARGET =
+			    DIVIDE(MAXTarget, RatioScale, 0) * 118
+			
+			VAR PERCENTAGEPreviousY =
+			    DIVIDE(MAXPreviousY, RatioScale, 0) * 118
+			
+			-- Conversion des nombres avec virgule française -> point
+			VAR FillWidth =
+			    SUBSTITUTE(
+			        FORMAT(PERCENTAGEFILL, "0.00"),
+			        ",",
+			        "."
+			    )
+			
+			VAR TargetPosition =
+			    SUBSTITUTE(
+			        FORMAT(PERCENTAGETARGET, "0.00"),
+			        ",",
+			        "."
+			    )
+			
+			VAR PreviousPosition =
+			    SUBSTITUTE(
+			        FORMAT(PERCENTAGEPreviousY, "0.00"),
+			        ",",
+			        "."
+			    )
+			
+			VAR SVG =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'>" &
+			
+			        "<rect x='0' y='3' width='120' height='18' fill='%23efefef'/>" &
+			
+			        "<rect x='0' y='7' width='" &
+			            FillWidth &
+			            "' height='10' fill='%23666666'/>" &
+			
+			        "<rect x='" &
+			            TargetPosition &
+			            "' y='2' width='2' height='20' fill='%238585E7'/>" &
+			
+			        "<rect x='" &
+			            PreviousPosition &
+			            "' y='2' width='2' height='20' fill='%23b5b5b5'/>" &
+			
+			    "</svg>"
+			
+			VAR SVG2 =
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='24'>" &
+			        "<text x='60' y='15' " &
+			        "style='font:normal 10px sans-serif;' " &
+			        "text-anchor='middle'>" &
+			        FORMAT(RatioScale, "#,##0,,.0M") &
+			        " is the MAX" &
+			        "</text>" &
+			    "</svg>"
+			
+			RETURN
+			    IF(
+			        HASONEVALUE('Sales People'[Salesperson Full Name]),
+			        SVG,
+			        SVG2
+			    )
+		displayFolder: SVG
+		lineageTag: 89673a42-2c70-4486-ba02-960a2bc13e0a
+		dataCategory: ImageUrl
+
+	measure 'Icon, star' = UNICHAR(11088)
+		lineageTag: c30947fb-4b56-4ff2-babe-b6b3828d3296
+
+	measure 'Icon, star2' = UNICHAR(127775)
+		lineageTag: c7b91d46-afd6-48b7-9c59-6849c865732c
+
+	measure 'Measure filter' = ```
+			
+			Var MinValue = MIN('Number filter'[Value])
+			Var MaxValue = MAX('Number filter'[Value])
+			Var CurrentMeasureValue = [Sales, Last FY]
+			RETURN
+			IF(CurrentMeasureValue < MaxValue && CurrentMeasureValue > MinValue,1,0)
+			
+			```
+		lineageTag: 3e8a9ee4-5d46-40a4-a319-8fd257dbe384
+
+	measure Slicer_filter =
+			
+			Var Virtual = SUMMARIZE('Sales People','Sales People'[Salesperson Full Name],"Sales",[Sales, Last FY])
+			Var MinValue = minx(Virtual,[Sales])
+			Var MaxValue = maxx(Virtual, [Sales])
+			Var CurrentSlicerValue = SELECTEDVALUE('Number filter'[Value])
+			Return
+			IF(CurrentSlicerValue <= MaxValue && CurrentSlicerValue >= MinValue,1,0)
+		lineageTag: ad2a49ff-e6f8-43f3-ac59-a87008fdc706
+
+	measure 'YoY Sales% Slicer filter measure' =
+			
+			Var Virtual = SUMMARIZE('Sales People','Sales People'[Salesperson Full Name],"YoY % Sales",[YoY Sales %])
+			Var MinValue = minx(Virtual,[YoY % Sales])
+			Var MaxValue = maxx(Virtual, [YoY % Sales])
+			Var CurrentSlicerValue = SELECTEDVALUE('YoY Sales % filter table'[Value])
+			Return
+			IF(CurrentSlicerValue <= MaxValue && CurrentSlicerValue >= MinValue,1,0)
+		formatString: 0
+		lineageTag: 090554b6-1d50-4f19-9e67-12c0a9dbf0fe
+
+	measure 'Goal Slicer filter measure' =
+			
+			Var Virtual = SUMMARIZE('Sales People','Sales People'[Salesperson Full Name],"Goal",[Goal, Latest Fiscal Year])
+			Var MinValue = minx(Virtual,[Goal, Latest Fiscal Year])
+			Var MaxValue = maxx(Virtual, [Goal, Latest Fiscal Year])
+			Var CurrentSlicerValue = SELECTEDVALUE('Goal Parameter table'[Value])
+			Return
+			IF(CurrentSlicerValue <= MaxValue && CurrentSlicerValue >= MinValue,1,0)
+		lineageTag: c8c32f90-204c-4484-afcc-2652b90e0cc4
+
+	measure 'YoY Sales % measure filter' =
+			
+			Var MinValue = MIN('Yoy Sales % filter table'[Value])
+			Var MaxValue = MAX('Yoy Sales % filter table'[Value])
+			Var CurrentMeasureValue = [YoY Sales %]
+			RETURN
+			IF(CurrentMeasureValue < MaxValue && CurrentMeasureValue > MinValue,1,0
+			)
+		formatString: 0
+		lineageTag: 6ace4a2b-5d5d-4a13-a52a-cf56929cd2cd
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Colonne 1", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Colonne 1"})
+				in
+				    #"Colonnes supprimées"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,49 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Erreurs dans les requêtes qui ont été chargées sur 2026-09-11 17:31:46.
+queryGroup 'Erreurs des requêtes – 2026-09-11 17:31:46'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["Sales People","_Measures","Date","Sales Territory","Product","Product Subcategory","Sales Goal to Actual","Sales Order Detail","Sales Order","Feuil1","Erreurs dans Feuil1","Product Category"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.140.1577.0 (25.02)+00af0910c5ca19a229c472b0dfc17a2c488f6b0a
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Sales People'
+ref table _Measures
+ref table Date
+ref table DateTableTemplate_5aed1e64-fd70-445a-9113-ca2ab51ea5f2
+ref table LocalDateTable_178f7700-951e-4638-9ead-87f025e22e41
+ref table LocalDateTable_4cfec760-af26-4fd0-8548-ecfc696d5c14
+ref table LocalDateTable_14e69540-43aa-4850-9a25-27c55040a32c
+ref table LocalDateTable_d4af5fc5-fe80-4b91-b4a2-0cd129e5949d
+ref table LocalDateTable_ccf95fdb-ce14-4e3c-8ce9-1a5c1e3012aa
+ref table LocalDateTable_4afcb6d9-d0cb-4632-bc61-cc21c5fd8dc3
+ref table LocalDateTable_901e91cf-ee5a-48df-882b-a969bae8585b
+ref table LocalDateTable_9113dcb0-c706-42b9-8a0d-a2b7461cb39b
+ref table 'Sales Territory'
+ref table Product
+ref table LocalDateTable_530045f2-bb99-402f-b5ec-0d0b1e1ad845
+ref table LocalDateTable_d44743cd-f754-4885-8da4-9bb65a8a110a
+ref table 'Product Subcategory'
+ref table 'Sales Goal to Actual'
+ref table 'Sales Order Detail'
+ref table 'Sales Order'
+ref table TT
+ref table 'Number filter'
+ref table 'Yoy Sales % filter table'
+ref table 'Goal Parameter table'
+ref table 'Product Category'
+
+ref cultureInfo fr-FR
+

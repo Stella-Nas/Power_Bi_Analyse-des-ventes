@@ -1,0 +1,367 @@
+table Date
+	lineageTag: fc64ef41-6000-4d27-b5ad-18658fa5c58c
+
+	measure 'Goal measure for parameter' =
+			
+			Var MinValue = MIN('Goal Parameter table'[Value])
+			Var MaxValue = MAX('Goal Parameter table'[Value])
+			Var CurrentMeasureValue = [Goal, Latest Fiscal Year]
+			RETURN
+			IF(CurrentMeasureValue < MaxValue && CurrentMeasureValue > MinValue,1,0
+			)
+		formatString: 0
+		lineageTag: 52596ed4-23dc-4843-8bba-e2fee7e391dd
+
+	column date_dim_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d2b9ef80-76e0-487e-975d-79cc9ef6dbf9
+		summarizeBy: sum
+		sourceColumn: date_dim_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_actual
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 963db5bc-a635-4fe6-83db-b68a3b4a8dd1
+		summarizeBy: none
+		sourceColumn: date_actual
+
+		variation Variation
+			isDefault
+			relationship: 11cd6644-b71e-46a9-a2bb-f28323ee509f
+			defaultHierarchy: LocalDateTable_178f7700-951e-4638-9ead-87f025e22e41.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column epoch
+		dataType: int64
+		formatString: 0
+		lineageTag: c5cce620-0d6c-44f9-8c6c-e4c6dad33e8b
+		summarizeBy: sum
+		sourceColumn: epoch
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_suffix
+		dataType: string
+		lineageTag: 7039a3fc-98c0-4e88-a31e-7e0d68d8d1b6
+		summarizeBy: none
+		sourceColumn: day_suffix
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 6f6fab59-feda-44a6-b8bb-2330acc540e3
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f994595-ecf8-4a24-91df-e8aa1637b477
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: c38f280b-38eb-471a-ad22-23fb49147499
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: f0b076a2-4e2c-47e4-b23c-66d56e15edb6
+		summarizeBy: sum
+		sourceColumn: day_of_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: bc299468-aac2-4810-a1d2-cd02e1a6a46c
+		summarizeBy: sum
+		sourceColumn: day_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 34d7fa73-95e6-46a4-a764-82c70b59188a
+		summarizeBy: sum
+		sourceColumn: week_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 352a6dfb-4b15-4e55-af4d-c6c9999dd5c9
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year_iso
+		dataType: string
+		lineageTag: 3fbc2148-a213-4515-87fa-e4b5752dc743
+		summarizeBy: none
+		sourceColumn: week_of_year_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d588087-bb8d-4434-9864-144c4604a399
+		summarizeBy: sum
+		sourceColumn: month_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 0ae56b03-fee2-4ece-9f8f-ea2c904a8ad8
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name_abbreviated
+		dataType: string
+		lineageTag: 2e9673a2-ccd4-4441-8d22-ad54a952eb2b
+		summarizeBy: none
+		sourceColumn: month_name_abbreviated
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_actual
+		dataType: int64
+		formatString: 0
+		lineageTag: 11fbf5b9-8daa-4d25-bded-d159771323a2
+		summarizeBy: sum
+		sourceColumn: quarter_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: fe8e35a4-5fc7-423f-9c36-af5bd461934a
+		summarizeBy: none
+		sourceColumn: quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d0ba196-1f5b-4129-aa40-db4703d38041
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_day_of_week
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2d1674b-bb40-45b0-97eb-9d518d042c00
+		summarizeBy: none
+		sourceColumn: first_day_of_week
+
+		variation Variation
+			isDefault
+			relationship: 0358e3d4-7301-4f48-b90f-cf6588f8a1ca
+			defaultHierarchy: LocalDateTable_4cfec760-af26-4fd0-8548-ecfc696d5c14.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_day_of_week
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6bc02503-00ba-4e97-8721-8c76b1ada570
+		summarizeBy: none
+		sourceColumn: last_day_of_week
+
+		variation Variation
+			isDefault
+			relationship: 53f23e1c-4dd8-4167-81d3-81611605d60e
+			defaultHierarchy: LocalDateTable_14e69540-43aa-4850-9a25-27c55040a32c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 33389e6c-692f-476e-ba1b-8d946f66154b
+		summarizeBy: none
+		sourceColumn: Month
+
+		variation Variation
+			isDefault
+			relationship: 16bdd46a-fbdb-4b6f-8233-e35a593b8841
+			defaultHierarchy: LocalDateTable_d4af5fc5-fe80-4b91-b4a2-0cd129e5949d.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_day_of_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ff18ee7-507e-4ecb-b0e1-2dfc5c370ea7
+		summarizeBy: none
+		sourceColumn: last_day_of_month
+
+		variation Variation
+			isDefault
+			relationship: 32cb920e-fda4-461f-9993-16d9147b2294
+			defaultHierarchy: LocalDateTable_ccf95fdb-ce14-4e3c-8ce9-1a5c1e3012aa.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_day_of_quarter
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3f557f2-570d-478a-b111-3911bf069179
+		summarizeBy: none
+		sourceColumn: first_day_of_quarter
+
+		variation Variation
+			isDefault
+			relationship: 039a15e7-fb34-490d-8e5b-1ce8382464ce
+			defaultHierarchy: LocalDateTable_4afcb6d9-d0cb-4632-bc61-cc21c5fd8dc3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_day_of_quarter
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fc9f7b3a-af6a-4898-98d4-c064e35b4739
+		summarizeBy: none
+		sourceColumn: last_day_of_quarter
+
+		variation Variation
+			isDefault
+			relationship: bf1aa1ea-624f-43e1-87ea-59bbeaf3d4e4
+			defaultHierarchy: LocalDateTable_901e91cf-ee5a-48df-882b-a969bae8585b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_day_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: ae9de714-f0b5-48d3-b1d2-e05f29c8e108
+		summarizeBy: sum
+		sourceColumn: first_day_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_day_of_year
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b88c603-b918-489b-a925-60c43026c5da
+		summarizeBy: none
+		sourceColumn: last_day_of_year
+
+		variation Variation
+			isDefault
+			relationship: b69859c1-d8b1-4745-adc6-2718cbde549b
+			defaultHierarchy: LocalDateTable_9113dcb0-c706-42b9-8a0d-a2b7461cb39b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column weekend_indr
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 95978d22-2093-4d4f-9d6a-82bf12fe948d
+		summarizeBy: none
+		sourceColumn: weekend_indr
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: bd32ad3c-ce5f-438b-97dc-430c25d9277c
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_month
+		dataType: int64
+		formatString: 0
+		lineageTag: beb09143-397d-4a0b-8529-f0ac8d64f287
+		summarizeBy: sum
+		sourceColumn: relative_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f9b68f9-4a39-4b53-a7dc-52c594003059
+		summarizeBy: sum
+		sourceColumn: relative_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 71bcdf69-c720-47b6-af7c-50b684985258
+		summarizeBy: sum
+		sourceColumn: relative_fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 707a399d-d3c9-4495-80e4-1d856834e397
+		summarizeBy: sum
+		sourceColumn: relative_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Date.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"date_dim_id", Int64.Type}, {"date_actual", type date}, {"epoch", Int64.Type}, {"day_suffix", type text}, {"day_name", type text}, {"day_of_week", Int64.Type}, {"day_of_month", Int64.Type}, {"day_of_quarter", Int64.Type}, {"day_of_year", Int64.Type}, {"week_of_month", Int64.Type}, {"week_of_year", Int64.Type}, {"week_of_year_iso", type text}, {"month_actual", Int64.Type}, {"month_name", type text}, {"month_name_abbreviated", type text}, {"quarter_actual", Int64.Type}, {"quarter_name", type text}, {"Year", Int64.Type}, {"first_day_of_week", type date}, {"last_day_of_week", type date}, {"Month", type date}, {"last_day_of_month", type date}, {"first_day_of_quarter", type date}, {"last_day_of_quarter", type date}, {"first_day_of_year", Int64.Type}, {"last_day_of_year", type date}, {"weekend_indr", type logical}, {"Fiscal Year", Int64.Type}, {"relative_month", Int64.Type}, {"relative_year", Int64.Type}, {"relative_fiscal_year", Int64.Type}, {"relative_day", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

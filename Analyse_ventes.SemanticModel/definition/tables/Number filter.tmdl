@@ -1,0 +1,18 @@
+table 'Number filter'
+	lineageTag: eac385d9-cfce-40c4-b9ec-a1940f3d98ff
+
+	column Value
+		formatString: 0
+		lineageTag: fc867502-c289-4b5d-8cf1-d0ad56d179f5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Number filter' = calculated
+		mode: import
+		source = GENERATESERIES(0,[Sales, Last FY],100000)
+
+	annotation PBI_Id = 6d96aad011ae4e3991ce4c0aee5b797f
+

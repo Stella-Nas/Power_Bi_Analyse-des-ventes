@@ -1,0 +1,63 @@
+table TT
+	lineageTag: ecaf8bf8-c433-4241-9742-396ef9c5b675
+
+	column 'Salesperson Full Name'
+		lineageTag: 6dcadb3f-ca40-40ab-b412-512c8be25474
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Sales People[Salesperson Full Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		lineageTag: 855b40e6-99f4-4650-ba22-f9c2c64c15c9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sales]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Goal
+		formatString: 0
+		lineageTag: 93f7f14a-e663-4230-b365-8c53a27e6cb6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Goal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousYear
+		formatString: #,0.###############\ \$;(#,0.###############\ \$);#,0.###############\ \$
+		lineageTag: 8422dd7a-d293-473e-856b-aedaad65668c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [PreviousYear]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CA"}
+
+	column max
+		lineageTag: e4673c12-0d06-4deb-9ce4-d0b29e89ae37
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [max]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition TT = calculated
+		mode: import
+		source =
+				
+				Var Virtual = SUMMARIZE('Sales People','Sales People'[Salesperson Full Name],"Sales",[Actual Sales, Latest Fiscal Year], "Goal", [Goal, Latest Fiscal Year], "PreviousYear",[LFY-1 Sales], "max", maxx( { [LFY-1 Sales], [Actual Sales, Latest Fiscal Year], [Goal, Latest Fiscal Year]  },[Value]  ))
+				 // Notice the use of curly brackets. Using those I am forming a 3 row virtual table which will have the max values for each column. The table created will have the default column name as Value. MAXX can now easily find the max value.
+				 // in the defintion of Virtual we do not use any variables because variables will precompute total values over all sales people and not per sales person
+				RETURN
+				Virtual
+
+	annotation PBI_Id = f2319bbfff944e4fb15c215b949e7747
+

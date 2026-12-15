@@ -1,0 +1,18 @@
+table 'Yoy Sales % filter table'
+	lineageTag: e313db10-95b2-4ecc-93e7-096856ff31e7
+
+	column Value
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 3072bed0-9fc7-4331-9ad6-2f45b1e89d6a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Yoy Sales % filter table' = calculated
+		mode: import
+		source = GENERATESERIES(-1,6,0.1)
+
+	annotation PBI_Id = 2f9c91cfcc104bd99d9f13fd7e9f185d
+

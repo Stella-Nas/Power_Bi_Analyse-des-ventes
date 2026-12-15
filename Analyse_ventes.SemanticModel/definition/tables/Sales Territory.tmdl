@@ -1,0 +1,52 @@
+table 'Sales Territory'
+	lineageTag: df387c1a-e7e1-415a-a160-985b258c5559
+
+	column TerritoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: fe4db346-4d1f-4b0e-b6b0-73d47dc100e4
+		summarizeBy: none
+		sourceColumn: TerritoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Territory'
+		dataType: string
+		lineageTag: 8bfc46f8-4238-4db0-a6a4-2b82b7e78091
+		summarizeBy: none
+		sourceColumn: Sales Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryRegionCode
+		dataType: string
+		lineageTag: fa03815b-6aed-4196-9bd2-385d626c59f4
+		summarizeBy: none
+		sourceColumn: CountryRegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: c9334ffe-b94b-4c49-a83a-77a96f8329de
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Territory' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Sales Territory.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"TerritoryID", Int64.Type}, {"Sales Territory", type text}, {"CountryRegionCode", type text}, {"Group", type text}, {"TerritoryID_1", Int64.Type}, {"Sales Territory_2", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"TerritoryID_1", "Sales Territory_2"})
+				in
+				    #"Colonnes supprimées"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

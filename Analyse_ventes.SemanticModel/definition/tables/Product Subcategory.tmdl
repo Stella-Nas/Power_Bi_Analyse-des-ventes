@@ -1,0 +1,47 @@
+table 'Product Subcategory'
+	lineageTag: d9ffd78a-23f6-4c53-840c-da43dff85be2
+
+	column ProductSubcategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: e31b502a-6dde-44eb-a51e-6afecabaf1a5
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb62f2c-6e6d-4188-ba9b-f8956a0fc937
+		summarizeBy: none
+		sourceColumn: ProductCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 9e4d42f3-7c8c-4160-8c51-2507b5be49d6
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Subcategory' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Product Subcategory.xlsx"), null, false),
+				    Feuil1_sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    FilterNullAndWhitespace = each List.Select(_, each _ <> null and (not (_ is text) or Text.Trim(_) <> "")),
+				    #"Autres colonnes supprimées" = Table.SelectColumns(Feuil1_sheet, List.Select(Table.ColumnNames(Feuil1_sheet), each try not List.IsEmpty(FilterNullAndWhitespace(Table.Column(Feuil1_sheet, _))) otherwise true)),
+				    #"Lignes vides supprimées" = Table.SelectRows(#"Autres colonnes supprimées", each not List.IsEmpty(FilterNullAndWhitespace(Record.FieldValues(_)))),
+				    #"En-têtes promus" = Table.PromoteHeaders(#"Lignes vides supprimées", [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ProductSubcategoryID", Int64.Type}, {"ProductCategoryID", Int64.Type}, {"Subcategory", type text}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

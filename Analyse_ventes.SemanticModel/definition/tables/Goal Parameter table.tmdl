@@ -1,0 +1,18 @@
+table 'Goal Parameter table'
+	lineageTag: ba0338c9-1de4-486e-bdc5-d548be48ee02
+
+	column Value
+		formatString: 0
+		lineageTag: 5de77a09-e00f-45bd-9887-175b89eeb92a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Goal Parameter table' = calculated
+		mode: import
+		source = GENERATESERIES(0,[Goal, Latest Fiscal Year],100000)
+
+	annotation PBI_Id = 8025aa48bc094983804079f0caf7e0f7
+

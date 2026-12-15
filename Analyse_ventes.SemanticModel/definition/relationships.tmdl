@@ -1,0 +1,82 @@
+relationship 11cd6644-b71e-46a9-a2bb-f28323ee509f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.date_actual
+	toColumn: LocalDateTable_178f7700-951e-4638-9ead-87f025e22e41.Date
+
+relationship 0358e3d4-7301-4f48-b90f-cf6588f8a1ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.first_day_of_week
+	toColumn: LocalDateTable_4cfec760-af26-4fd0-8548-ecfc696d5c14.Date
+
+relationship 53f23e1c-4dd8-4167-81d3-81611605d60e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.last_day_of_week
+	toColumn: LocalDateTable_14e69540-43aa-4850-9a25-27c55040a32c.Date
+
+relationship 16bdd46a-fbdb-4b6f-8233-e35a593b8841
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Month
+	toColumn: LocalDateTable_d4af5fc5-fe80-4b91-b4a2-0cd129e5949d.Date
+
+relationship 32cb920e-fda4-461f-9993-16d9147b2294
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.last_day_of_month
+	toColumn: LocalDateTable_ccf95fdb-ce14-4e3c-8ce9-1a5c1e3012aa.Date
+
+relationship 039a15e7-fb34-490d-8e5b-1ce8382464ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.first_day_of_quarter
+	toColumn: LocalDateTable_4afcb6d9-d0cb-4632-bc61-cc21c5fd8dc3.Date
+
+relationship bf1aa1ea-624f-43e1-87ea-59bbeaf3d4e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.last_day_of_quarter
+	toColumn: LocalDateTable_901e91cf-ee5a-48df-882b-a969bae8585b.Date
+
+relationship b69859c1-d8b1-4745-adc6-2718cbde549b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.last_day_of_year
+	toColumn: LocalDateTable_9113dcb0-c706-42b9-8a0d-a2b7461cb39b.Date
+
+relationship fb23500f-cfb0-4423-9fe3-3299a1d683d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.SellStartDate
+	toColumn: LocalDateTable_530045f2-bb99-402f-b5ec-0d0b1e1ad845.Date
+
+relationship ddb9bf38-8473-4c1f-8f88-52b3818d0fbe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Product.ModifiedDate
+	toColumn: LocalDateTable_d44743cd-f754-4885-8da4-9bb65a8a110a.Date
+
+relationship AutoDetected_4c7a5201-0b0e-4120-978a-e3f547316804
+	fromColumn: Product.ProductSubcategoryID
+	toColumn: 'Product Subcategory'.ProductSubcategoryID
+
+relationship AutoDetected_2f892d69-af2f-4a60-9f2e-91bfdd9336db
+	fromColumn: 'Sales Goal to Actual'.BusinessEntityID
+	toColumn: 'Sales People'.BusinessEntityID
+
+relationship AutoDetected_731262d6-26ac-488a-8431-d2eeb3667d33
+	fromColumn: 'Sales Order Detail'.ProductID
+	toColumn: Product.ProductID
+
+relationship AutoDetected_029db38d-31e7-4167-b6b7-8b845beac431
+	fromColumn: 'Sales Order'.TerritoryID
+	toColumn: 'Sales Territory'.TerritoryID
+
+relationship AutoDetected_7a31e89a-0390-4963-b614-b4c76bdc0d77
+	fromColumn: 'Sales Order Detail'.SalesOrderID
+	toColumn: 'Sales Order'.SalesOrderID
+
+relationship 60db6881-8ad2-105e-3d6a-52ed0dc43391
+	fromColumn: 'Sales Order'.OrderDate
+	toColumn: Date.date_actual
+
+relationship c21059fd-0850-d1b0-94e2-454b85df7b69
+	fromColumn: 'Sales Order'.SalesPersonID
+	toColumn: 'Sales People'.BusinessEntityID
+
+relationship AutoDetected_184051ce-7892-4505-b769-1d6d3466e957
+	fromColumn: 'Product Subcategory'.ProductCategoryID
+	toColumn: 'Product Category'.ProductCategoryID
+

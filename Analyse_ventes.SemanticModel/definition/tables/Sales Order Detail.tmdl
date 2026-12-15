@@ -1,0 +1,94 @@
+table 'Sales Order Detail'
+	lineageTag: 6a164d61-8542-4e43-b968-475634c4a13a
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: f7abf478-54d3-42ba-8268-e831fb5198f4
+		summarizeBy: none
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: f705655b-e109-4185-a2ff-3a6def63f96b
+		summarizeBy: count
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 450f23c9-a43c-4fa3-93fe-1fd4be5938b5
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1971b0a0-a238-4a69-b5da-4347bb23de08
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialOfferID
+		dataType: int64
+		formatString: 0
+		lineageTag: d88e473f-511d-4a5f-bf54-05d0331aa633
+		summarizeBy: count
+		sourceColumn: SpecialOfferID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: #,0.###############\ \$;(#,0.###############\ \$);#,0.###############\ \$
+		lineageTag: 00b6b101-7b29-43ad-bc68-61972f80d0c3
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CA"}
+
+	column UnitPriceDiscount
+		dataType: int64
+		formatString: 0
+		lineageTag: 272ac75e-ab5d-4e7f-a133-9231c1cd7ec0
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineTotal
+		dataType: decimal
+		formatString: #,0.###############\ \$;(#,0.###############\ \$);#,0.###############\ \$
+		lineageTag: 240acfa7-f739-4bb2-aae3-574ac57443de
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-CA"}
+
+	partition 'Sales Order Detail' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Sales Order Detail.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"SalesOrderID", Int64.Type}, {"SalesOrderDetailID", Int64.Type}, {"OrderQty", Int64.Type}, {"ProductID", Int64.Type}, {"SpecialOfferID", Int64.Type}, {"UnitPrice", Currency.Type}, {"UnitPriceDiscount", Int64.Type}, {"LineTotal", Currency.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

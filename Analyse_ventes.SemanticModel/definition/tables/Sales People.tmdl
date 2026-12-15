@@ -1,0 +1,68 @@
+table 'Sales People'
+	lineageTag: c4cf1dcb-1042-46af-af09-c8e3b67ef80b
+
+	column BusinessEntityID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d03d949-d435-4fda-a291-429bd91ad1b9
+		summarizeBy: none
+		sourceColumn: BusinessEntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobTitle
+		dataType: string
+		lineageTag: 202631e2-2184-4cae-b603-aad59d3a692b
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 719837d4-81af-4f38-9031-a040d30448f6
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 6c0a63ec-5eb5-4aec-bfa0-cb230e22a421
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salesperson Full Name'
+		dataType: string
+		lineageTag: 8440f7e7-0e7d-4064-9524-937da8a396c6
+		summarizeBy: none
+		sourceColumn: Salesperson Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column TerritoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 71429381-992f-4324-9895-ed14c42e7def
+		summarizeBy: count
+		sourceColumn: TerritoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales People' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Sales People.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"BusinessEntityID", Int64.Type}, {"JobTitle", type text}, {"FirstName", type text}, {"LastName", type text}, {"Salesperson Full Name", type text}, {"TerritoryID", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

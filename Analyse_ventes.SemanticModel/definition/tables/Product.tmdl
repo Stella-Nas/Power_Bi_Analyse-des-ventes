@@ -1,0 +1,246 @@
+table Product
+	lineageTag: a5e35ccb-7878-406d-9d65-080bdf679f62
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fb4de65-8dc3-4924-a0b5-680d6cc2b785
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Name'
+		dataType: string
+		lineageTag: 823dbbb2-3d9a-4da7-9c36-df550a8e7c49
+		summarizeBy: none
+		sourceColumn: Product Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductNumber
+		dataType: string
+		lineageTag: af5c41e3-7a3e-45a2-b155-31288b358f88
+		summarizeBy: none
+		sourceColumn: ProductNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MakeFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 051643e3-0ab0-4baf-b144-d74a02f8c76c
+		summarizeBy: none
+		sourceColumn: MakeFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinishedGoodsFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7e5519a6-bf1a-4c88-a037-5b8b7a155dbc
+		summarizeBy: none
+		sourceColumn: FinishedGoodsFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 20afa3ea-3f72-439b-af93-7d6b00f955ff
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column SafetyStockLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: b61cf67f-b4ae-4938-9022-e2c378a4b428
+		summarizeBy: sum
+		sourceColumn: SafetyStockLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderPoint
+		dataType: int64
+		formatString: 0
+		lineageTag: a6b76837-1ff1-4beb-8159-53d20d1a65f1
+		summarizeBy: sum
+		sourceColumn: ReorderPoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d449e19c-1368-4535-a634-187065b42cd7
+		summarizeBy: sum
+		sourceColumn: StandardCost
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 0230188e-bbd7-4689-b27c-4e67d4efd05c
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: f8a81a62-6779-44c9-997c-5765cb229c94
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeUnitMeasureCode
+		dataType: string
+		lineageTag: 54f8691f-bd6c-4562-aa39-12b066c5c13a
+		summarizeBy: none
+		sourceColumn: SizeUnitMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeightUnitMeasureCode
+		dataType: string
+		lineageTag: b99666a5-f406-437d-ad70-704938ab1e6e
+		summarizeBy: none
+		sourceColumn: WeightUnitMeasureCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: double
+		lineageTag: 4e674387-b714-48fd-ae96-bbaf5630cbf8
+		summarizeBy: sum
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysToManufacture
+		dataType: int64
+		formatString: 0
+		lineageTag: 479251ec-967f-43b1-bf1d-b835001a336c
+		summarizeBy: sum
+		sourceColumn: DaysToManufacture
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductLine
+		dataType: string
+		lineageTag: 18fc5cae-e797-4db2-ba69-7bc3b1b76509
+		summarizeBy: none
+		sourceColumn: ProductLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Class
+		dataType: string
+		lineageTag: 79aa422b-c8c2-4913-9e1c-172087313f3b
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column Style
+		dataType: string
+		lineageTag: f0cdf91c-4fc5-49fd-9e0a-aa9d46486027
+		summarizeBy: none
+		sourceColumn: Style
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b3d112f-4e1d-45f3-a660-6ebffe7fd86c
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductModelID
+		dataType: int64
+		formatString: 0
+		lineageTag: 24963724-bef1-4214-99b9-6806116dbb51
+		summarizeBy: count
+		sourceColumn: ProductModelID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellStartDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f575fc2a-d943-48a3-badb-1f6b20d68b85
+		summarizeBy: none
+		sourceColumn: SellStartDate
+
+		variation Variation
+			isDefault
+			relationship: fb23500f-cfb0-4423-9fe3-3299a1d683d5
+			defaultHierarchy: LocalDateTable_530045f2-bb99-402f-b5ec-0d0b1e1ad845.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellEndDate
+		dataType: string
+		lineageTag: becccc14-0e29-4815-89c2-9310aeddb339
+		summarizeBy: none
+		sourceColumn: SellEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscontinuedDate
+		dataType: string
+		lineageTag: dafd6d3e-1e08-46fb-859f-d52b7634f1b5
+		summarizeBy: none
+		sourceColumn: DiscontinuedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column rowguid
+		dataType: string
+		lineageTag: f159fc47-aae5-4532-a489-6a4a6ca9d5eb
+		summarizeBy: none
+		sourceColumn: rowguid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08504322-5acd-4b42-a6bd-b7d0a027f70a
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		variation Variation
+			isDefault
+			relationship: ddb9bf38-8473-4c1f-8f88-52b3818d0fbe
+			defaultHierarchy: LocalDateTable_d44743cd-f754-4885-8da4-9bb65a8a110a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\CEGEP\Visualisation de données\TPspecial1et2\TPspecial1et2\Product.xlsx"), null, true),
+				    Feuil1_Sheet = Source{[Item="Feuil1",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Feuil1_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ProductID", Int64.Type}, {"Product Name", type text}, {"ProductNumber", type text}, {"MakeFlag", type logical}, {"FinishedGoodsFlag", type logical}, {"Color", type text}, {"SafetyStockLevel", Int64.Type}, {"ReorderPoint", Int64.Type}, {"StandardCost", type number}, {"ListPrice", type number}, {"Size", type text}, {"SizeUnitMeasureCode", type text}, {"WeightUnitMeasureCode", type text}, {"Weight", type number}, {"DaysToManufacture", Int64.Type}, {"ProductLine", type text}, {"Class", type text}, {"Style", type text}, {"ProductSubcategoryID", Int64.Type}, {"ProductModelID", Int64.Type}, {"SellStartDate", type datetime}, {"SellEndDate", type text}, {"DiscontinuedDate", type text}, {"rowguid", type text}, {"ModifiedDate", type datetime}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
